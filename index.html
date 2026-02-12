@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Thenu 💜</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #fde2ff, #e0c3fc);
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .container {
+    padding: 20px;
+    max-width: 400px;
+  }
+
+  h1 {
+    color: #4a148c;
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+
+  p { font-size: 1.1rem; color: #4a148c; }
+
+  img {
+    width: 100%;
+    max-width: 250px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+
+  /* Button Container to keep No near Yes initially */
+  .btn-group {
+    margin-top: 30px;
+    position: relative;
+    height: 100px; 
+  }
+
+  button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  #yesBtn {
+    background: #9c27b0;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(156, 39, 176, 0.4);
+  }
+
+  #yesBtn:hover { transform: scale(1.1); }
+
+  #noBtn {
+    background: #fff;
+    color: #9c27b0;
+    position: absolute;
+    white-space: nowrap;
+    transition: 0.1s ease; /* Faster movement */
+  }
+
+  .hidden { display: none !important; }
+
+  /* Hearts */
+  .heart {
+    position: fixed;
+    font-size: 22px;
+    bottom: -50px;
+    z-index: 999;
+    animation: float 4s linear forwards;
+  }
+
+  @keyframes float {
+    to {
+      transform: translateY(-110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    z-index: 999;
+    animation: fall 3s linear forwards;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_50c56c51a1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="main">
+  <h1>Thenu 💜 <br> Will u be my Valentine?</h1>
+  <img src="https://i.imgur.com/Jb9ZQnY.png" alt="Ghibli capybara">
+
+  <div class="btn-group">
+    <button id="yesBtn">YES 💜</button>
+    <button id="noBtn">no</button>
+  </div>
+</div>
+
+<div class="container hidden" id="final">
+  <h1>YAAAYYYY 😭💜</h1>
+  <img src="https://i.imgur.com/7yUvePI.png" alt="relief meme">
+  
+  <h2 style="color: #4a148c; margin-top: 20px;">
+    From this moment on,<br>
+    every Valentine is yours 🌸
+  </h2>
+
+  <p>💌 With all my heart, <br> yours.</p>
+
+  <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://example.com/thenu-valentine" 
+       alt="QR code" style="width: 120px; margin-top: 10px;">
+  <p style="font-size:0.8rem; opacity: 0.7;">Scan to relive this moment 💜</p>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const main = document.getElementById("main");
+const final = document.getElementById("final");
+const music = document.getElementById("bgMusic");
+
+// Function to move the No button
+function escape() {
+  // Ensure the music starts when they interact if it hasn't already
+  music.play().catch(() => {}); 
+  
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", escape);
+noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault(); // Prevents clicking on mobile
+    escape();
+});
+
+// YES action
+yesBtn.onclick = () => {
+  music.play();
+  main.classList.add("hidden");
+  final.classList.remove("hidden");
+  startHearts();
+  createConfetti();
+};
+
+function startHearts() {
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = ["💜", "💖", "🌸", "✨"][Math.floor(Math.random() * 4)];
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 4000);
+  }, 300);
+}
+
+function createConfetti() {
+  for (let i = 0; i < 100; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.top = "-10px";
+    c.style.backgroundColor = ["#ff4d6d","#9c27b0","#ffd6ff","#ffffff"][Math.floor(Math.random()*4)];
+    c.style.width = Math.random() * 10 + 5 + "px";
+    c.style.height = c.style.width;
+    c.style.animationDelay = Math.random() * 2 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
